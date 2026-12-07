@@ -30,7 +30,7 @@ def main():
             cfg_path = candidate
             break
     if cfg_path is None:
-        raise SystemExit("Error: config.yaml not found - see README")
+        raise SystemExit("Error: config.yaml or fallback not found - see README")
     cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
     print(f"Loaded config: {cfg_path}")
 
