@@ -1,0 +1,15 @@
+author: "Dixie Flatline"
+publish:
+  sections: [contact, summary, skills, exp-hacking, certs, education]
+  full_doc:
+    [
+      contact,
+      summary,
+      projects,
+      exp-hacking,
+      exp-ai,
+      exp-living,
+      education,
+      skills,
+      certs,
+    ]
