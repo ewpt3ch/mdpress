@@ -55,7 +55,7 @@ def main():
     # check that configured modules exist
     missing = [md for md in srclist if not (srcdir / md).is_file()]
     if missing:
-        raise SystemExit(f"Error: config sections with not md file: {missing}")
+        raise SystemExit(f"Error: config sections with no md file: {missing}")
 
     chunks = []
     for md in srclist:
