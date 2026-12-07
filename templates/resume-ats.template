@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>{{ name }}</title>
+  <title>{{ author }}</title>
   <style>
     /* PDF page settings - Weasyprint */
     @page {
@@ -15,7 +15,7 @@
     .web-only {
       display: none !important;
     }
-    
+
     .ats-only {
       display: block;
     }

@@ -1,5 +1,6 @@
 from pathlib import Path
 
+import yaml
 from jinja2 import Environment, FileSystemLoader
 
 from htmltopdf import htmltopdf
@@ -9,32 +10,44 @@ j2_env = Environment(loader=FileSystemLoader("templates"))
 
 srcdir = Path("markdown")
 destdir = Path("publish")
-name = "Dixie Flatline - Resume"
 
 
 def main():
-    print("Hello from resume!")
+    print("Hello from mdpress document builder and publisher!")
+
+    # load config, if config.yaml does not exist load example config
+    cfg_path = None
+    for candidate in (Path("config.yaml"), Path("config.yaml.example")):
+        if candidate.is_file():
+            cfg_path = candidate
+            break
+    if cfg_path is None:
+        raise SystemExit("Error: config.yaml not found - see README")
+    cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
+    print(f"Loaded config: {cfg_path}")
 
     # html
-    # process all files ending with '.md'  in srcdir to html
+    # process configured md modules from srcdir into html and pdf document(s)
 
-    # get the files
     if not srcdir.is_dir():
-        return f'Error: "{srcdir}" is not a directory or does not exist'
+        raise SystemExit(f"Error: {srcdir} is not a directory or does not exist")
 
     # mk destdir if not exist
     if not destdir.is_dir():
         destdir.mkdir()
 
-    # process modular resume
-    srclist = (
-        "contact.md",
-        "summary.md",
-        "skills.md",
-        "projects.md",
-        "education.md",
-        "exp-hacking.md",
-    )
+    # validate config
+    for key in ("name", "publish"):
+        if key not in cfg:
+            raise SystemExit("Error: config.yaml missing required key '{key}'")
+
+    name = cfg["name"]
+    srclist = [f"{s}.md" for s in cfg["publish"]["sections"]]
+
+    # check that configured modules exist
+    missing = [md for md in srclist if not (srcdir / md).is_file()]
+    if missing:
+        raise SystemExit(f"Error: config sections with not md file: {missing}")
 
     chunks = []
     for md in srclist:
