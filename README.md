@@ -2,6 +2,12 @@ mdpress ![Deploy status](https://github.com/ewpt3ch/mdpress/actions/workflows/de
 
 # mdpress markdown publishing pipeline
 
+A markdown to HTML/PDF publishing pipeline. Write content as modular markdown sections, configure document assembly in 'config.yaml' along with 'author' and get styled HTML plus pretty and ats friendly PDFs with github actions on push.
+
+## Origin
+
+This project originated as pipeline for my personal resume. I chose to spin this off as a separate project with fictional example content and a fresh commit history, replacing all personal information with fictional example content: a resume for Dixie Flatline, a character from William Gibson's *Neuromance*. Sample content is fictional: no affiliation with or endorsement by the author.
+
 ### TODO
 
 - rewrite README to reflect name change
