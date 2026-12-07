@@ -12,6 +12,14 @@ srcdir = Path("markdown")
 destdir = Path("publish")
 
 
+def render_pdf(author: str, content: str, template_name: str):
+    template = j2_env.get_template(template_name)
+    html = template.render(author=author, content=content)
+    assert template.name is not None
+    pdf_path = destdir / f"{Path(template.name).stem}.pdf"
+    htmltopdf(html, pdf_path)
+
+
 def main():
     print("Hello from mdpress document builder and publisher!")
 
@@ -37,11 +45,11 @@ def main():
         destdir.mkdir()
 
     # validate config
-    for key in ("name", "publish"):
+    for key in ("author", "publish"):
         if key not in cfg:
             raise SystemExit("Error: config.yaml missing required key '{key}'")
 
-    name = cfg["name"]
+    author = cfg["author"]
     srclist = [f"{s}.md" for s in cfg["publish"]["sections"]]
 
     # check that configured modules exist
@@ -51,7 +59,7 @@ def main():
 
     chunks = []
     for md in srclist:
-        print("processing modular resumd")
+        print(f"processing module {md}")
 
         file = Path.joinpath(srcdir, md)
         with file.open(mode="r", encoding="utf-8") as f:
@@ -62,24 +70,21 @@ def main():
     base_name = "resume"
 
     # pretty pdf
-    web_template = j2_env.get_template("resume-web.template")
-    web_html = web_template.render(name=name, content=rawhtml)
-    web_pdf_path = destdir / f"{base_name}-web.pdf"
-    htmltopdf(web_html, web_pdf_path)
+    render_pdf(author, rawhtml, "resume-web.template")
 
     # ats friendly pdf
-    ats_template = j2_env.get_template("resume-ats.template")
-    ats_html = ats_template.render(name=name, content=rawhtml)
-    ats_pdf_path = destdir / f"{base_name}-ats.pdf"
-    htmltopdf(ats_html, ats_pdf_path)
+    render_pdf(author, rawhtml, "resume-ats.template")
 
     # generate web html with download bar
     download_template = j2_env.get_template("download.template")
+    html_template = j2_env.get_template("resume-web.template")
     download_bar = download_template.render(
         web_pdf=f"{base_name}-web.pdf", ats_pdf=f"{base_name}-ats.pdf"
     )
 
-    pubhtml = web_template.render(name=name, content=rawhtml, download=download_bar)
+    pubhtml = html_template.render(
+        author=author, content=rawhtml, download=download_bar
+    )
     html_path = destdir / f"{base_name}.html"
     with html_path.open(mode="w", encoding="utf-8") as f:
         f.write(pubhtml)
