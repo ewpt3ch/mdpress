@@ -10,12 +10,12 @@ This project originated as pipeline for my personal resume. I chose to spin this
 
 ### TODO
 
-- rewrite README to reflect name change
-- create a generic sample for publishing
+- implement config file
+- DRY main.py
 - create an actions workflow that publishes using github pages
-- change build status badge for github
-- change project info on resume
-- fix my resume project to source from this project.
+- ~rewrite README to reflect name change~
+- ~create a generic sample for publishing~
+- ~change build status badge for github~
 
 ### How it works
 Source materials are written in [markdown](https://www.markdownguide.org/) and stored in the markdown/ folder. The source files can be monolithic or modular. When the project is pushed and has changes:
