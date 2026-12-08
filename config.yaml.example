@@ -1,7 +1,6 @@
 author: "Dixie Flatline"
 publish:
-  sections: [contact, summary, skills, exp-hacking, certs, education]
-  full_doc:
+  sections:
     [
       contact,
       summary,
