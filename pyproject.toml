@@ -7,11 +7,11 @@ requires-python = ">=3.14"
 dependencies = [
     "jinja2>=3.1.6",
     "markdown-it-py>=4.0.0",
+    "pyyaml>=6.0.4",
     "weasyprint>=68.0",
 ]
 
 [dependency-groups]
 dev = [
-    "pytest>=9.0.2",
     "ruff>=0.14.14",
 ]
