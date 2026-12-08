@@ -1,14 +1,14 @@
 author: "Dixie Flatline"
-publish:
-  sections:
-    [
-      contact,
-      summary,
-      projects,
-      exp-hacking,
-      exp-ai,
-      exp-living,
-      education,
-      skills,
-      certs,
-    ]
+documents:
+  resume:
+    sections: [contact, summary, projects, exp-hacking, exp-ai, exp-living, education, skills, certs]
+    outputs:
+      - type: html
+        template: resume-web
+      - type: pdf
+        template: resume-web
+        name: resume-web
+      - type: pdf
+        template: resume-ats
+        name: resume-ats
+
