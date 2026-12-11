@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   build-docs:
-    runs-on: minime-runner1
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
