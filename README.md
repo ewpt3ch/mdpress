@@ -1,5 +1,7 @@
 mdpress ![Deploy status](https://github.com/ewpt3ch/mdpress/actions/workflows/deploy.yml/badge.svg)
 
+Deployment example: [Dixie Flatline Resume](https://ewpt3ch.github.io/mdpress)
+
 # mdpress markdown publishing pipeline
 
 A markdown to HTML/PDF publishing pipeline. Write content as modular markdown sections, configure document assembly in 'config.yaml' along with 'author' and get styled HTML plus pretty and ats friendly PDFs with github actions on push.
