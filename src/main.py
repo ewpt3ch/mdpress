@@ -47,7 +47,7 @@ def build_document(author: str, doc_name: str, doc: dict) -> None:
             download_template = j2_env.get_template("download.template")
             bar = download_template.render(pdfs=pdfs)
             html = template.render(author=author, content=rawhtml, download=bar)
-            (destdir / f"{doc_name}.html").write_text(html, encoding="utf-8")
+            (destdir / "index.html").write_text(html, encoding="utf-8")
         else:
             raise SystemExit(
                 f"Error: unknown output type '{out['type']}' in '{doc_name}'"
