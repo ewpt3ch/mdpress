@@ -1,5 +1,6 @@
 <div id="download-bar" style="position: sticky; top: 0; background: #f5f5f5; padding: 10px; text-align: center; border-bottom: 1px solid #ddd; z-index: 100;">
   Download: 
-  <a href="/resume/{{ web_pdf }}">Web PDF</a> | 
-  <a href="/resume/{{ ats_pdf }}">ATS PDF</a>
+  {% for pdf in pdfs %}
+  <a href="{{ pdf }}">{{ pdf }}</a>
+  {% endfor %}
 </div>
