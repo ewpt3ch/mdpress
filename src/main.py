@@ -45,7 +45,7 @@ def build_document(author: str, doc_name: str, doc: dict) -> None:
             pdfs.append(filename)
         elif out["type"] == "html":
             download_template = j2_env.get_template("download.template")
-            bar = download_template.render(pdfs=pdfs)  # see note below
+            bar = download_template.render(pdfs=pdfs)
             html = template.render(author=author, content=rawhtml, download=bar)
             (destdir / f"{doc_name}.html").write_text(html, encoding="utf-8")
         else:
