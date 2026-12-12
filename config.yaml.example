@@ -6,9 +6,6 @@ documents:
       - type: html
         template: resume-web
       - type: pdf
-        template: resume-web
-        name: resume-web
-      - type: pdf
         template: resume-ats
         name: resume-ats
 
