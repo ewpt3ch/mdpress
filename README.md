@@ -1,4 +1,4 @@
-mdpress ![Deploy status](https://github.com/ewpt3ch/mdpress/actions/workflows/deploy-example.yml/badge.svg)
+mdpress ![Deploy status](https://github.com/ewpt3ch/mdpress/actions/workflows/deploy.yml/badge.svg)
 
 # mdpress markdown publishing pipeline
 
