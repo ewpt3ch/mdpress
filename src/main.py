@@ -74,7 +74,7 @@ def main():
 
     for key in ("author", "documents"):
         if key not in cfg:
-            raise SystemExit("Error: config.yaml missing required key '{key}'")
+            raise SystemExit(f"Error: config.yaml missing required key '{key}'")
 
     for doc_name, doc in cfg["documents"].items():
         missing = [s for s in doc["sections"] if not (srcdir / f"{s}.md").is_file()]
